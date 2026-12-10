@@ -98,10 +98,10 @@ class Translator:
 
     def translate(self, text):
         text = text.lower()
-        for eng, fr in self.dictionary.items():
+        for eng, esp in self.dictionary.items():
             if eng in text:  # substring match
-                return fr
-        return "traduction indisponible"
+                return esp
+        return "Traducción no disponible"
 
 
 # Text-to-Speech (pyttsx3)
