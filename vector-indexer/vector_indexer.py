@@ -50,7 +50,16 @@ class VectorDatabase:
             print("\nNo vectors to cluster.")
             return
         vectors = np.stack(self.vectors)
-        self.kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+
+        if n_clusters > len(vectors):
+            raise ValueError("Number of clusters cannot exceed number of vectors.")
+        
+        self.kmeans = KMeans(
+            n_clusters=n_clusters, 
+            random_state=42, 
+            n_init=10
+        )
+        
         self.kmeans.fit(vectors)
         self.clusters = self.kmeans.labels_
 
@@ -79,7 +88,7 @@ class VectorDatabase:
         self.ids = list(seen.keys())
         self.vectors = list(seen.values())
         self.clusters = clusters
-        self.kmeans = kmeans
+        self.kmeans = None
 
 
 class CLI:
