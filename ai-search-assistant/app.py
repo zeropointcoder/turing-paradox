@@ -13,17 +13,21 @@ class Vectoriser:
     def __init__(self):
         self.vectoriser = TfidfVectorizer()
 
+    def transform(self, text):
+        return self.vectoriser.transform(text)
+
     def fit_transform(self, corpus):
         return self.vectoriser.fit_transform(corpus.texts)
 
 
 class SearchEngine:
-    def __init__(self, corpus_vectors, corpus_texts):
+    def __init__(self, corpus_vectors, corpus_texts, vectoriser):
+        self.vectoriser = vectoriser
         self.vectors = corpus_vectors
         self.texts = corpus_texts
 
     def query(self, text):
-        query_vec = vectoriser.vectorizer.transform([text])
+        query_vec = self.vectoriser.transform([text])
         similarities = cosine_similarity(query_vec, self.vectors).flatten()
         idx = np.argmax(similarities)
         return self.texts[idx], similarities[idx]
@@ -45,7 +49,7 @@ sample_texts = [
 corpus = Corpus(sample_texts)
 vectoriser = Vectoriser()
 vectors = vectoriser.fit_transform(corpus)
-search_engine = SearchEngine(vectors, corpus.texts)
+search_engine = SearchEngine(vectors, corpus.texts, vectoriser)
 
 # User input
 user_query = st.text_input("Enter your question:")
